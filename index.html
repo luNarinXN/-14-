@@ -14,20 +14,18 @@ html, body {
   margin: 0;
   width: 100%;
   height: 100%;
-  background: white;
+  background: #fff;
   overflow: hidden;
   font-family: 'Roboto', sans-serif;
 }
 
-/* экраны */
 .screen {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
 }
 
 /* старт */
@@ -44,41 +42,41 @@ button {
   border-radius: 14px;
   cursor: pointer;
   background: linear-gradient(45deg, #ff5f7e, #ff9aa2);
-  color: white;
+  color: #fff;
   font-weight: bold;
   box-shadow: 0 6px 15px rgba(0,0,0,.25);
   transition: .3s;
 }
+button:hover { transform: translateY(-3px); }
 
-button:hover {
-  transform: translateY(-3px);
-}
-
-.fall {
-  animation: fall 1s forwards;
-}
-
+.fall { animation: fall 1s forwards; }
 @keyframes fall {
   to { transform: translateY(120vh); opacity: 0; }
 }
 
-/* экран любви */
+/* любовь */
 #loveScreen { display: none; }
 
 #loveText {
+  position: relative;
+  z-index: 5;
+  padding: 22px 32px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
   font-family: 'Great Vibes', cursive;
   font-size: 36px;
   text-align: center;
-  z-index: 5;
-  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .line {
   opacity: 0;
-  transform: translateY(-15px);
-  transition: .8s;
+  transform: translateY(-10px);
+  transition: .7s;
 }
-
 .line.show {
   opacity: 1;
   transform: translateY(0);
@@ -87,10 +85,12 @@ button:hover {
 /* фото */
 .photo {
   position: absolute;
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 150px;
   object-fit: cover;
-  box-shadow: 0 5px 15px rgba(0,0,0,.3);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  z-index: 1;
 }
 
 /* финал */
@@ -116,7 +116,6 @@ button:hover {
   );
   animation: fly 1.3s forwards;
 }
-
 @keyframes fly {
   from { transform: scale(.5); opacity: 1; }
   to { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0; }
@@ -126,9 +125,7 @@ button:hover {
   opacity: 0;
   transition: 1.5s;
 }
-.final-line.show {
-  opacity: 1;
-}
+.final-line.show { opacity: 1; }
 </style>
 </head>
 
@@ -138,31 +135,18 @@ button:hover {
 <div id="startScreen" class="screen">
   <div id="startText">ТЫ готова?</div>
   <div>
-    <button id="yesBtn" onclick="
-      document.getElementById('startText').innerText='Тогда поехали)';
-      yes.classList.add('fall');
-      no.classList.add('fall');
-      setTimeout(() => {
-        start.style.display='none';
-        love.style.display='flex';
-        showLove(0);
-      }, 1000);
-    ">Да</button>
-    <button id="noBtn" onclick="
-      document.getElementById('startText').innerText='Та ну, я вообще-то старался';
-      this.style.display='none';
-    ">Нет</button>
+    <button id="yesBtn">Да</button>
+    <button id="noBtn">Нет</button>
   </div>
 </div>
 
 <!-- любовь -->
 <div id="loveScreen" class="screen">
   <div id="loveText"></div>
-  <img class="photo" id="p1"> <!-- сверху -->
-  <img class="photo" id="p2"> <!-- слева -->
-  <img class="photo" id="p3"> <!-- справа -->
-  <img class="photo" id="p4"> <!-- снизу -->
-  <img class="photo" id="p5"> <!-- можно игнорировать или использовать как дополнительное -->
+  <img class="photo" id="p1">
+  <img class="photo" id="p2">
+  <img class="photo" id="p3">
+  <img class="photo" id="p4">
 </div>
 
 <!-- финал -->
@@ -178,44 +162,34 @@ const love = document.getElementById('loveScreen');
 const final = document.getElementById('finalScreen');
 const loveText = document.getElementById('loveText');
 
-/* 20 строк = 4 блока по 5 */
+yes.onclick = () => {
+  document.getElementById('startText').innerText = 'Тогда поехали)';
+  yes.classList.add('fall');
+  no.classList.add('fall');
+  setTimeout(() => {
+    start.style.display = 'none';
+    love.style.display = 'flex';
+    showLove(0);
+  }, 1000);
+};
+
+no.onclick = () => {
+  document.getElementById('startText').innerText = 'Та ну, я вообще-то старался';
+  no.style.display = 'none';
+};
+
 const texts = [
- [
-  "Как же я тебя люблю",
-  "Ты моя радость",
-  "С тобой каждый день — счастье",
-  "Ты особенная",
-  "Моё сердце твоё"
- ],
- [
-  "Ты мой свет",
-  "Ты мой мир",
-  "Ты моя мечта",
-  "Я рядом всегда",
-  "Люблю тебя"
- ],
- [
-  "С тобой тепло",
-  "С тобой спокойно",
-  "Ты делаешь меня счастливым",
-  "Ты мой дом",
-  "Ты моё всё"
- ],
- [
-  "Я благодарен тебе",
-  "За каждую улыбку",
-  "За каждый момент",
-  "За то что ты есть",
-  "Я люблю тебя"
- ]
+ ["Как же я тебя люблю","Ты моя радость","С тобой каждый день — счастье","Ты особенная","Моё сердце твоё"],
+ ["Ты мой свет","Ты мой мир","Ты моя мечта","Я рядом всегда","Люблю тебя"],
+ ["С тобой тепло","С тобой спокойно","Ты делаешь меня счастливым","Ты мой дом","Ты моё всё"],
+ ["Я благодарен тебе","За каждую улыбку","За каждый момент","За то что ты есть","Я люблю тебя"]
 ];
 
-/* 20 фото */
 const photos = [
- ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"],
- ["6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"],
- ["11.jpg","12.jpg","13.jpg","14.jpg","15.jpg"],
- ["16.jpg","17.jpg","18.jpg","19.jpg","20.jpg"]
+ ["1.jpg","2.jpg","3.jpg","4.jpg"],
+ ["6.jpg","7.jpg","8.jpg","9.jpg"],
+ ["11.jpg","12.jpg","13.jpg","14.jpg"],
+ ["16.jpg","17.jpg","18.jpg","19.jpg"]
 ];
 
 function showLove(i) {
@@ -234,30 +208,24 @@ function showLove(i) {
     setTimeout(() => d.classList.add('show'), idx * 400);
   });
 
-  // Размещаем фото в виде прямоугольников
-  const top = loveText.offsetTop - 150;
-  const bottom = loveText.offsetTop + 300;
-  const left = loveText.offsetLeft - 180;
-  const right = loveText.offsetLeft + 180;
-  const centerX = window.innerWidth/2 - 60; // ширина фото 120
+  const cx = window.innerWidth / 2 - 70;
+  const cy = window.innerHeight / 2 - 80; // ⬅ подняли общий центр
 
-  document.getElementById('p1').style.top = (loveText.offsetTop - 180) + "px";
-  document.getElementById('p1').style.left = centerX + "px";
-  document.getElementById('p1').src = photos[i][0];
+  p1.src = photos[i][0];
+  p1.style.top = (cy - 170) + 'px';   // сверху выше
+  p1.style.left = cx + 'px';
 
-  document.getElementById('p2').style.top = loveText.offsetTop + "px";
-  document.getElementById('p2').style.left = (left) + "px";
-  document.getElementById('p2').src = photos[i][1];
+  p2.src = photos[i][1];
+  p2.style.top = (cy - 20) + 'px';    // слева выше
+  p2.style.left = (cx - 180) + 'px';
 
-  document.getElementById('p3').style.top = loveText.offsetTop + "px";
-  document.getElementById('p3').style.left = (right) + "px";
-  document.getElementById('p3').src = photos[i][2];
+  p3.src = photos[i][2];
+  p3.style.top = (cy - 20) + 'px';    // справа выше
+  p3.style.left = (cx + 180) + 'px';
 
-  document.getElementById('p4').style.top = (loveText.offsetTop + 180) + "px";
-  document.getElementById('p4').style.left = centerX + "px";
-  document.getElementById('p4').src = photos[i][3];
-
-  document.getElementById('p5').style.display = "none"; // игнорируем 5-е фото
+  p4.src = photos[i][3];
+  p4.style.top = (cy + 120) + 'px';   // снизу тоже выше
+  p4.style.left = cx + 'px';
 
   setTimeout(() => showLove(i + 1), 3500);
 }
@@ -276,11 +244,7 @@ function showFinal() {
     setTimeout(() => h.remove(), 1300);
   }
 
-  const lines = [
-    "Я люблю тебя",
-    "моя милая леди)"
-  ];
-
+  const lines = ["Я люблю тебя","моя милая леди)"];
   const box = document.getElementById('finalText');
   box.innerHTML = "";
 
@@ -296,3 +260,5 @@ function showFinal() {
 
 </body>
 </html>
+
+
